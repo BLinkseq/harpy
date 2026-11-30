@@ -185,10 +185,20 @@ rm -r SPAdes-4.1.0-Linux
             shutil.move(f"container/{_env}/pixi.fix.toml", f"container/{_env}/pixi.toml")
 
             subprocess.run(
-                ["pixi", "add", "--no-progress", "--manifest-path", f"container/{_env}/pixi.toml", *deps],
-                check = True
+                [
+                    "pixi",
+                    "add",
+                    "--no-install",
+                    "--no-progress",
+                    "--manifest-path",
+                    f"container/{_env}/pixi.toml",
+                    *deps,
+                ],
+                check=True,
             )
 
+            with open(f'container/{_env}/.dockerignore', 'w') as f:
+                f.write('**/.pixi\n')
             shutil.rmtree("container/.pixi", ignore_errors=True)
 
 
