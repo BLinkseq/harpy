@@ -76,13 +76,14 @@ class HarpyEnvs:
     }
 
         self.dockerfile: str = """\
-FROM ghcr.io/prefix-dev/pixi:0.81.0 AS build
+FROM ghcr.io/prefix-dev/pixi:0.85.0 AS build
 
 # copy source code, pixi.toml and pixi.lock to the container
 WORKDIR /app
 COPY . .
 
 # use `--locked` to ensure the lockfile is up to date with pixi.toml
+#RUN pixi install && rm -rf ~/.cache/rattler
 RUN pixi install --locked && rm -rf ~/.cache/rattler
 
 # create the shell-hook bash script to activate the environment
