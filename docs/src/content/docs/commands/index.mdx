@@ -5,12 +5,12 @@ sidebar:
 ---
 
 Harpy features several commands that are all prefixed by `harpy`. For example, to use the `qc` command, you would write:
-```bash
+```bash title="Example: a basic harpy command"
 harpy qc
 ```
 
 Some commands have subcommands, like `align` or `snp`, and those follow a similar pattern of `harpy command subcommand`:
-```bash
+```bash title="Example: a harpy command with a subcommand"
 harpy snp mpileup
 ```
 The commands generally follow a pattern of:
@@ -19,7 +19,7 @@ The commands generally follow a pattern of:
 
 The latter are almost always identical across commands, so we don't repeat them on every command's page. Instead, you can
 read about the common options here. Calling harpy, it's commands, or subcommands without arguments or with `--help` will show help text:
-```bash
+```bash 
 $ harpy snp mpileup
 
 Usage: harpy snp mpileup [OPTIONS] REFERENCE INPUTS...

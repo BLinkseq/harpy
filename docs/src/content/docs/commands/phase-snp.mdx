@@ -33,22 +33,22 @@ harpy phase snp --threads 20 Variants/variants.raw.bcf alignments/
 ```
 
 ## Running Options
-In addition to the [common runtime options](../common-options), the `phase` command is configured using these command-line arguments:
+In addition to the [common runtime options](../../common-options/common-options), the `phase` command is configured using these command-line arguments:
 
 
-| argument                   | default  | description                                                                                                                  |
-| :------------------------- | :------: | :--------------------------------------------------------------------------------------------------------------------------- |
-| `VCF`                      |          | <Badge variant="tip" text="required"/> Path to BCF/VCF file                                                                  |
-| `INPUTS`                   |          | <Badge variant="tip" text="required"/> Files or directories containing [input BAM files](../../getting-started/input-format) |
-| `--contigs`                |          | [Contigs to plot](../common-options#contigs) in the report                                                                   |
-| `--extra-params` `-x`      |          | Additional Hapcut2 arguments, in quotes                                                                                      |
-| `--reference` `-r`         |          | Path to reference genome if wanting to also use reads spanning indels                                                        |
-| `--min-map-quality` `-q`   |   `20`   | Minimum mapping quality score to be considered for phasing                                                                   |
-| `--min-base-quality` `-m`  |   `13`   | Minimum base quality score to be considered for haplotype fragment inclusion                                                 |
-| `--molecule-distance` `-d` | `100000` | Base-pair distance threshold to separate molecules                                                                           |
-| `--populations` `-p`       |          | Tab-delimited file of sample\<*tab*\>group to optionally do population-aware statistical phasing                             |
-| `--prune-threshold` `-t`   |   `30`   | PHRED-scale (%) threshold for pruning low-confidence SNPs                                                                    |
-| `--vcf-samples`, `-V`      |          | [Use samples present in vcf file](#prioritize-the-vcf-file) for phasing rather than those found the directory                |
+| argument                   | default  | description                                                                                                                           |
+| :------------------------- | :------: | :------------------------------------------------------------------------------------------------------------------------------------ |
+| `VCF`                      |          | <Badge variant="tip" text="required"/> Path to BCF/VCF file                                                                           |
+| `INPUTS`                   |          | <Badge variant="tip" text="required"/> Files or directories containing [input BAM files](../../common-options/input-format/#sam--bam) |
+| `--contigs`                |          | [Contigs to plot](../../common-options/common-options#contigs) in the report                                                          |
+| `--extra-params` `-x`      |          | Additional Hapcut2 arguments, in quotes                                                                                               |
+| `--reference` `-r`         |          | Path to [reference genome]((../../common-options/input-format/#fasta)) if wanting to also use reads spanning indels                   |
+| `--min-map-quality` `-q`   |   `20`   | Minimum mapping quality score to be considered for phasing                                                                            |
+| `--min-base-quality` `-m`  |   `13`   | Minimum base quality score to be considered for haplotype fragment inclusion                                                          |
+| `--molecule-distance` `-d` | `100000` | Base-pair distance threshold to separate molecules                                                                                    |
+| `--populations` `-p`       |          | Tab-delimited file of sample\<*tab*\>group to optionally do population-aware statistical phasing                                      |
+| `--prune-threshold` `-t`   |   `30`   | PHRED-scale (%) threshold for pruning low-confidence SNPs                                                                             |
+| `--vcf-samples`, `-V`      |          | [Use samples present in vcf file](#prioritize-the-vcf-file) for phasing rather than those found the directory                         |
 
 ### Prioritize the vcf file
 By default, Harpy assumes you want to use all the samples

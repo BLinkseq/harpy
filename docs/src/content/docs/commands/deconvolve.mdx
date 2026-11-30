@@ -50,13 +50,13 @@ harpy deconvolve path/to/data/*.fq
 
 ## Running Options
 
-| argument             | default | description                                                                                                                                    |
-| :------------------- | :-----: | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| `INPUTS`             |         | <Badge variant="tip" text="required"/> Files or directories containing [input FASTQ files](../common-options#input-arguments) |
-| `--density` `-d`     |   `3`   | On average, 1/(2^d) kmers are indexed                                                                                                  |
-| `--dropout` `-a`     |   `0`   | Minimum cloud size to deconvolve                                                                                                               |
-| `--kmer-length` `-k` |  `21`   | Size of k-mers to search for similarities                                                                                                      |
-| `--window-size` `-w` |  `40`   | Size of window guaranteed to contain at least one kmer                                                                                         |
+| argument             | default | description                                                                                                                                      |
+| :------------------- | :-----: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `INPUTS`             |         | <Badge variant="tip" text="required"/> Files or directories containing [input FASTQ files](../../common-options/input-format#fastq) |
+| `--density` `-d`     |   `3`   | On average, 1/(2^d) kmers are indexed                                                                                                            |
+| `--dropout` `-a`     |   `0`   | Minimum cloud size to deconvolve                                                                                                                 |
+| `--kmer-length` `-k` |  `21`   | Size of k-mers to search for similarities                                                                                                        |
+| `--window-size` `-w` |  `40`   | Size of window guaranteed to contain at least one kmer                                                                                           |
 
 ## Resulting Barcodes
 After deconvolution, some barcodes may have a hyphenated suffix like `-1` or `-2` (e.g. `A01C33B41D93-1`).

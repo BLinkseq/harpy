@@ -30,16 +30,16 @@ harpy qc --threads 20 -a auto Sequences_Raw/
 ```
 
 ## Running Options
-In addition to the [common runtime options](../common-options), the `qc` command is configured using these command-line arguments:
+In addition to the [common runtime options](../../common-options/common-options), the `qc` command is configured using these command-line arguments:
 
 
-| argument               | default  | description                                                                                                                                      |
-| :--------------------- | :------: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `INPUTS`               |          | <Badge variant="tip" text="required"/> Files or directories containing [input FASTQ files](../common-options#input-arguments) |
-| `--deduplicate` `-d`   |          | Identify and remove PCR duplicates                                                                                                               |
-| `--extra-params` `-x`  |          | Additional fastp arguments, in quotes                                                                                                            |
-| `--length` `-l`        | `30,150` | [Minimum,Maximum] read lengths                                                                                                                   |
-| `--trim-adapters` `-a` |          | Find and remove adapter sequences  <Badge text="recommended"/>                                                                                    |
+| argument               | default  | description                                                                                                                         |
+| :--------------------- | :------: | :---------------------------------------------------------------------------------------------------------------------------------- |
+| `INPUTS`               |          | <Badge variant="tip" text="required"/> Files or directories containing [input FASTQ files](../../common-options/input-format#fastq) |
+| `--deduplicate` `-d`   |          | Identify and remove PCR duplicates                                                                                                  |
+| `--extra-params` `-x`  |          | Additional fastp arguments, in quotes                                                                                               |
+| `--length` `-l`        | `30,150` | [Minimum,Maximum] read lengths                                                                                                      |
+| `--trim-adapters` `-a` |          | Find and remove adapter sequences  <Badge text="recommended"/>                                                                      |
 
 By default, this workflow will only quality-trim the sequences.
 ### Deduplicate reads

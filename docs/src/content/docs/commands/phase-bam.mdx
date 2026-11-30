@@ -42,18 +42,18 @@ harpy phase bam --threads 10 ref.fa phased.bcf data/*.bam
 ```
 
 ## Running Options
-In addition to the [common runtime options](../common-options), the `phase bam` command is configured using these command-line arguments:
+In addition to the [common runtime options](../../common-options/common-options), the `phase bam` command is configured using these command-line arguments:
 
-| argument                   | default  | description                                                                                                                                  |
-| :------------------------- | :------: | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| `REFERENCE`                |          | Path to reference genome used to create alignments   <Badge variant="tip" text="required"/>                                                                                         |
-| `VCF`                      |          | Path to phased BCF/VCF file  <Badge variant="tip" text="required"/>                                                                          |
-| `INPUTS`                   |          | Files or directories containing [input BAM files](../..//getting-started/common-options#input-arguments) <Badge variant="tip" text="required"/>  |
-| `--extra-params` `-x`      |          | Additional `whatshap haplotag` arguments, in quotes                                                                                          |
-| `--molecule-distance` `-d` | `100000` | Base-pair distance threshold to separate molecules                                                                                           |
-| `--ploidy` `-n`            |   `2`    | Ploidy of samples                                                                                                                            |
-| `--unlinked` `-U`          |          | Ignore linked-read information in the alignment `BX` tag when phasing                                                                        |
-| `--vcf-samples` , `-V`     |          | [Use samples present in vcf file](#prioritize-the-vcf-file) for phasing rather than those found the directory                                |
+| argument                   | default  | description                                                                                                                               |
+| :------------------------- | :------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| `REFERENCE`                |          | Path to [reference genome](../../common-options/input-format/#fasta) used to create alignments   <Badge variant="tip" text="required"/> |
+| `VCF`                      |          | Path to phased BCF/VCF file  <Badge variant="tip" text="required"/>                                                                       |
+| `INPUTS`                   |          | Files or directories containing [input BAM files](../../common-options/input-format/#sam--bam) <Badge variant="tip" text="required"/>     |
+| `--extra-params` `-x`      |          | Additional `whatshap haplotag` arguments, in quotes                                                                                       |
+| `--molecule-distance` `-d` | `100000` | Base-pair distance threshold to separate molecules                                                                                        |
+| `--ploidy` `-n`            |   `2`    | Ploidy of samples                                                                                                                         |
+| `--unlinked` `-U`          |          | Ignore linked-read information in the alignment `BX` tag when phasing                                                                     |
+| `--vcf-samples` , `-V`     |          | [Use samples present in vcf file](#prioritize-the-vcf-file) for phasing rather than those found the directory                             |
 
 ### Prioritize the vcf file
 By default, Harpy assumes you want to use all the samples

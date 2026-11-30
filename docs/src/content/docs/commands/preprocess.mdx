@@ -52,17 +52,24 @@ harpy preprocess gih --threads 20 data/*R{1,2}.fastq.gz
 ```
 
 ### Running Options
-In addition to the [common runtime options](../common-options), the `preprocess gih` command is configured using these command-line arguments:
+In addition to the [common runtime options](../../common-options/common-options), the `preprocess gih` command is configured using these command-line arguments:
 
 
-| argument         | default             | description                                                                                 |
-| :--------------- | ------------------- | :------------------------------------------------------------------------------------------ |
-| `INPUTS`         |                     | <Badge text="required"/> The sample FASTQ files (R1 and R2)                                 |
-| `--keep-discard` | false               | Keep sequences discarded for missing the ME sequence as `sample.noME.fq.gz`                 |
-| `--me-seq` `-m`  | AGATGTGTATAAGAGACAG | ME sequence to look for                                                                     |
-| `--mismatch` `n` | 2                   | Allow `n` mismatches in ME sequence                                                         |
-| `--qx-rx` `-q`   | false               | Include the `QX:Z` and `RX:Z` tags in the read header                                       |
-| `--schema` `-s`  |                     | [Pheniqs-style](https://biosails.github.io/pheniqs/configuration) JSON decoding schema file |
+| argument         | default             | description                                                                                             |
+| :--------------- | ------------------- | :------------------------------------------------------------------------------------------------------ |
+| `INPUTS`         |                     | <Badge text="required"/> The sample [FASTQ files](../../common-options/input-format/#fastq) (R1 and R2) |
+| `--keep-discard` | false               | Keep sequences discarded for missing the ME sequence as `sample.noME.fq.gz`                             |
+| `--me-seq` `-m`  | AGATGTGTATAAGAGACAG | ME sequence to look for                                                                                 |
+| `--mismatch` `n` | 2                   | Allow `n` mismatches in ME sequence                                                                     |
+| `--qx-rx` `-q`   | false               | Include the `QX:Z` and `RX:Z` tags in the read header                                                   |
+| `--schema` `-s`  |                     | [Pheniqs-style](https://biosails.github.io/pheniqs/configuration) JSON decoding schema file             |
+
+#### Schema file
+The decoder harpy uses, `demuxolotl`, is purpose-built for the BLink-seq technology. It originally relied on Pheniqs for
+demultiplexing, but has since ported over the necessary PAMLD code to avoid FASTQ->SAM->FASTQ conversions, pipes, and streaming,
+all to get a significant performance improvement. Because of the Pheniqs origins, the decoder still relies on the schema. However,
+`demuxolotl` embeds [the correct schema for BLink-seq technology](https://github.com/BLinkseq/demuxolotl/blob/main/demux/schema.json).
+So, unless you have a very good reason to do so, **you will not need to supply a schema file**. 
 
 #### The ME Sequence
 The Mosaic End (ME) sequence is very important for preprocessing these data correctly, as identifying the position it starts will
@@ -83,13 +90,6 @@ We generally **don't recommend** setting `--mismatch` higher than 3 or 4. The ME
 so allowing 5 mismatches is equivalent to allowing ~25% of it to be explicitly incorrect (`ATCG` mismatches),
 or considerably more when `N` nucleotides are present.
 </Aside>
-
-#### Schema file
-The decoder harpy uses, `demuxolotl`, is purpose-built for the BLink-seq technology. It originally relied on Pheniqs for
-demultiplexing, but has since ported over the necessary PAMLD code to avoid FASTQ->SAM->FASTQ conversions, pipes, and streaming,
-all to get a significant performance improvement. Because of the Pheniqs origins, the decoder still relies on the schema. However,
-`demuxolotl` embeds [the correct schema for BLink-seq technology](https://github.com/BLinkseq/demuxolotl/blob/main/demux/schema.json).
-So, unless you have a very good reason to do so, you will not need to supply a schema file. 
 
 #### Keep QX and RX Tags
 Using `--qx-rx`, you can opt-in to retain the `QX:Z` (barcode PHRED scores) and `RX:Z` (corrected nucleotide barcode)
@@ -172,7 +172,7 @@ harpy preprocess meier2021 --threads 20 demux.schema Plate_1_S001_R*.fastq.gz Pl
 ```
 
 ### Running Options
-In addition to the [common runtime options](../common-options), the `preprocess meier2021` command is configured using these command-line arguments:
+In addition to the [common runtime options](../../common-options/common-options), the `preprocess meier2021` command is configured using these command-line arguments:
 
 | argument                       | description                                                                                             |
 | :----------------------------- | :------------------------------------------------------------------------------------------------------ |

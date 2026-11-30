@@ -32,7 +32,7 @@ export default defineConfig({
         codeblocks(),
         starlightUiTweaks({
         navbarLinks: [
-          { label: 'Version: 4.3', href: "javascript:void(0);" },
+          { label: 'Version: 5.0', href: "javascript:void(0);" },
           { label: "BLink-seq", href: "https://blinkseq.github.io"},
         ],
       }),
@@ -61,9 +61,15 @@ export default defineConfig({
             icon: 'seti:html',
             items: [
               {
+                label: 'Common Options',
+                items: [
+                  { autogenerate: { directory: '/common-options/' } },
+                ]
+              },
+              {
                 label: 'Commands',
                 items: [
-                  { autogenerate: { directory: '/commands/' } }
+                  { autogenerate: { directory: '/commands/' } },
                 ]
               },
             ],

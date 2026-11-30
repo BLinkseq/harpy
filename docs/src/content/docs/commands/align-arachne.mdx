@@ -39,20 +39,20 @@ harpy align arachne genome.fasta Sequences/
 ```
 
 ## Running Options
-In addition to the [common runtime options](../common-options), the `align arachne` command
+In addition to the [common runtime options](../../common-options/common-options), the `align arachne` command
 largely borrows the same form as the `align` commands and is configured using these command-line arguments:
 
-| argument                   | default | description                                                                                                                                 |
-| :------------------------- | :-----: | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `REFERENCE`                |         | Reference assembly for read mapping <Badge variant="tip" text="required"/>                                                                  |
-| `INPUTS`                   |         | Files or directories containing [input FASTQ files](../common-options#input-arguments) <Badge variant="tip" text="required"/> |
-| `--10x`                    |  false  | Input FASTQ are 10X data with 16bp inline barcodes                                                                                          |
-| `--centromeres` `-c`       |         | BED-format file of known centromeres                                                                                                        |
-| `--depth-window` `-w`      | `50000` | Interval size (in bp) for depth stats                                                                                                       |
-| `--keep-unmapped` `-u`     |  false  | Output unmapped sequences too                                                                                                               |
-| `--molecule-distance` `-d` | `50000` | Base-pair distance threshold to separate molecules given as base pairs, disabled with `0`                                                   |
-| `--min-quality` `-q`       |  `30`   | Minimum `MQ` (SAM mapping quality) to pass filtering                                                                                        |
-| `--rfa`                    |  false  | Use the Lariat RFA algorithm instead of the EM from EMA                                                                                     |
+| argument                   | default | description                                                                                                                                      |
+| :------------------------- | :-----: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `REFERENCE`                |         | [Reference assembly](../../common-options/input-format/#fasta) for read mapping <Badge variant="tip" text="required"/>                           |
+| `INPUTS`                   |         | Files or directories containing [input FASTQ files](../../common-options/input-format#fastq) <Badge variant="tip" text="required"/> |
+| `--10x`                    |  false  | Input FASTQ are 10X data with 16bp inline barcodes                                                                                               |
+| `--centromeres` `-c`       |         | BED-format file of known centromeres                                                                                                             |
+| `--depth-window` `-w`      | `50000` | Interval size (in bp) for depth stats                                                                                                            |
+| `--keep-unmapped` `-u`     |  false  | Output unmapped sequences too                                                                                                                    |
+| `--molecule-distance` `-d` | `50000` | Base-pair distance threshold to separate molecules given as base pairs, disabled with `0`                                                        |
+| `--min-quality` `-q`       |  `30`   | Minimum `MQ` (SAM mapping quality) to pass filtering                                                                                             |
+| `--rfa`                    |  false  | Use the Lariat RFA algorithm instead of the EM from EMA                                                                                          |
 
 ## Input data types
 Arachne expects [standard linked-read FASTQ format](https://blinkseq.github.io/lastq/) that is **sorted by barcode** as input.
