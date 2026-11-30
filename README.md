@@ -14,7 +14,7 @@
 ## 📥 Install
 Detailed installation instructions are described in [the documentation](https://blinkseq.github.io/harpy/getting_started/install/). 
 
-<details>
+<details open>
 <summary> Conda </summary>
 
 ```bash
