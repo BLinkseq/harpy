@@ -78,9 +78,11 @@ export default defineConfig({
             label: 'Resources',
             link: '/resources/',
             icon: 'open-book',
+            id: 'resources',
             items: [
               {
                 label: 'Guides',
+                // ID used to associate content pages with this topic.
                 items: [
                   { autogenerate: { directory: '/resources/guides' } }
                 ]
