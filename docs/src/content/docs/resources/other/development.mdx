@@ -138,13 +138,13 @@ which does all of the work for us. The result is a series of `container/env/Dock
 
 ```bash title="build the Docker image"
 cd resources
-docker build -t pdimens/harpy:env_tag container/env
+docker build -t blinkseq/harpy:env_tag container/env
 ```
 where `env` can be e.g. `qc` and `tag` could be something like `3.3`, making the tag `qc_3.3`
 
 Once that's done, the image can be pushed to the registry:
 ```bash title="push image to registry"
-docker push pdimens/harpy
+docker push blinkseq/harpy
 ```
 
 ## Automations
@@ -166,7 +166,7 @@ upload a cleaned tarball to the new release (reducing filesize by orders of magn
 build a new Dockerfile and tag it with the same git tag for Harpy's next release and push it to Dockerhub.
 In doing so, it will also replace the tag of the containers in all of Harpy's snakefiles from `latest` to the
 current Harpy version. In other words, during development the containers in workflows appear as
-`container: ghcr.io://pdimens/harpy:env_latest` and the automation replaces it with (e.g.) `container: ghcr.io://pdimens/harpy:env_tag`.
+`container: ghcr.io://blinkseq/harpy:env_latest` and the automation replaces it with (e.g.) `container: ghcr.io://blinkseq/harpy:env_tag`.
 Same for the software version, which is kept at `0.0.0` (`pyproject.toml` and `__main__.py`) in the development version and gets replaced with the tagged version with the automation.
 Tagging is easily accomplished with Git commands in the command line:
 ```bash
