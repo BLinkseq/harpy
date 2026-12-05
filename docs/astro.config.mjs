@@ -42,7 +42,7 @@ export default defineConfig({
           tag: 'script',
           content: `
       try {
-        const font = localStorage.getItem('harpy-site-font');
+        const font = localStorage.getItem('accessbility-site-font');
         if (['atkinson', 'lexend', 'opendyslexic'].includes(font)) {
           document.documentElement.dataset.siteFont = font;
         }
