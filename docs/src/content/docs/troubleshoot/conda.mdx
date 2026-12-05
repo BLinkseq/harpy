@@ -36,7 +36,7 @@ conda install --rev 0 --name base
 ```
 
 ## Install dependencies manually
-### conda is forbidden
+### if conda is forbidden
 Some HPC configurations prohibit the use of `conda`. If that's preventing you from installing Harpy, then you can try to 
 [install it as a python package](../../getting-started/install#pip) using pip. You will still need to manually install the
 package dependencies provided below. Since `conda` is disabled, you will need to use the `--container` option for most of
@@ -58,7 +58,7 @@ the commands.
 
 </Accordion>
 
-### nodes do not have internet access
+### if nodes do not have internet access
 A not-uncommon HPC setup is to have the login node connected to the internet, but the worker nodes have no
 internet access. This obviously creates a problem if Snakemake needs to download software dependencies (conda or container). To
 facilitate this kind of setup, Harpy has the `deps` command, which runs a fake workflow to download and
@@ -70,13 +70,11 @@ Create the conda environments required by Harpy's workflows (e.g. `phase`).
 Only useful for specific HPC configurations where worker nodes
 do not have internet access to let snakemake install conda packages itself. 
 
-Usage
-```bash
+```bash title="Usage"
 harpy deps conda workflows...
 ```
 
-Example
-```bash title="install all possible harpy workflow dependencies"
+```bash title="Example: install all harpy workflow conda environments"
 harpy deps conda all
 ```
 
@@ -85,11 +83,11 @@ to install all of them:
 - `all`
 - `align`
 - `assembly`
-- `metassembly`
-- `preprocess`
-- `phase`
-- `qc`
 - `impute`
+- `metassembly`
+- `phase`
+- `preprocess`
+- `qc`
 - `variants`
 
 #### deps container
