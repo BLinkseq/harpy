@@ -1,0 +1,170 @@
+---
+import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
+
+// Each pair gives the center of an eye in the 24 × 24 icon.
+const eyeLayouts = [
+    [[12, 12]],
+    [
+        [12, 7],
+        [12, 17],
+    ],
+    [
+        [12, 7],
+        [6, 17],
+        [18, 17],
+    ],
+    [
+        [6, 7],
+        [18, 7],
+        [6, 17],
+        [18, 17],
+    ],
+];
+---
+
+<div class="font-and-language">
+    <button
+        type="button"
+        data-font-cycle
+        data-eye-count="1"
+        aria-label="Reading font: System sans-serif. Next: Atkinson Hyperlegible Next."
+        hidden
+    >
+        <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+        >
+            {eyeLayouts.map((eyes) => (
+                <g data-eyes={eyes.length}>
+                    {eyes.map(([x, y]) => (
+                        <g
+                            transform={`translate(${x} ${y}) scale(${eyes.length === 1 ? 1 : 0.5})`}
+                        >
+                            <path d="M-10 0Q0-12 10 0Q0 12-10 0Z" />
+                            <circle r="2.5" />
+                        </g>
+                    ))}
+                </g>
+            ))}
+        </svg>
+    </button>
+
+    <LanguageSelect>
+        <slot />
+    </LanguageSelect>
+</div>
+
+<script>
+    const fonts = [
+        { id: "system", label: "System sans-serif" },
+        { id: "atkinson", label: "Atkinson Hyperlegible Next" },
+        { id: "lexend", label: "Lexend" },
+        { id: "opendyslexic", label: "OpenDyslexic" },
+    ];
+
+    const root = document.documentElement;
+    const buttons =
+        document.querySelectorAll<HTMLButtonElement>("[data-font-cycle]");
+    let index = Math.max(
+        0,
+        fonts.findIndex((font) => font.id === root.dataset.siteFont),
+    );
+
+    function updateButtons() {
+        const current = fonts[index];
+        const next = fonts[(index + 1) % fonts.length];
+        const label = `Reading font: ${current.label}. Next: ${next.label}.`;
+
+        for (const button of buttons) {
+            button.dataset.eyeCount = String(index + 1);
+            button.setAttribute("aria-label", label);
+            button.title = label;
+            button.hidden = false;
+        }
+    }
+
+    updateButtons();
+
+    for (const button of buttons) {
+        button.addEventListener("click", () => {
+            index = (index + 1) % fonts.length;
+
+            const font = fonts[index].id;
+            root.dataset.siteFont = font;
+            updateButtons();
+
+            try {
+                localStorage.setItem("harpy-site-font", font);
+            } catch {
+                // The font still switches on this page if storage is unavailable.
+            }
+        });
+    }
+</script>
+
+<style>
+    :global(:root[data-site-font="atkinson"]) {
+        --sl-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+
+    :global(:root[data-site-font="lexend"]) {
+        --sl-font: "Lexend", system-ui, sans-serif;
+    }
+
+    :global(:root[data-site-font="opendyslexic"]) {
+        --sl-font: "OpenDyslexic", system-ui, sans-serif;
+    }
+
+    :global(.right-group) .font-and-language::before {
+        content: "";
+        block-size: 2rem;
+        flex-shrink: 0;
+        border-inline-start: 1px solid var(--sl-color-gray-5);
+    }
+    
+    .font-and-language {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    button[data-font-cycle] {
+        inline-size: 2rem;
+        block-size: 2rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0.25rem;
+        background: transparent;
+        color: var(--sl-color-white);
+        cursor: pointer;
+    }
+
+    button[data-font-cycle] svg {
+        display: block;
+        margin-inline: auto;
+    }
+
+    button[data-font-cycle]:focus-visible {
+        outline: 2px solid var(--sl-color-text-accent);
+        outline-offset: 2px;
+    }
+
+    [data-eyes] {
+        display: none;
+    }
+
+    [data-eye-count="1"] [data-eyes="1"],
+    [data-eye-count="2"] [data-eyes="2"],
+    [data-eye-count="3"] [data-eyes="3"],
+    [data-eye-count="4"] [data-eyes="4"] {
+        display: inline;
+    }
+</style>
