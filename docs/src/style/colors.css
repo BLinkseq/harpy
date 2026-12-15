@@ -1,6 +1,6 @@
 :root {
-    --project-gradient: linear-gradient(to right, #88a6c1ff, #b8e2c4ff);
-    --project-accent: rgb(62, 119, 224)
+    --project-gradient: linear-gradient(to right, rgb(119, 165, 205), rgb(151, 206, 167));
+    --project-accent: rgb(119, 165, 205)
 }
 
 /* Dark theme. Border colors are shared by both themes. */

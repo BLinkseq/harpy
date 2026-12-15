@@ -2,7 +2,7 @@
 
 :root {
   --sl-toc-width: 16rem;
-  --sl-color-text-accent: rgb(62, 119, 224);
+  --sl-color-text-accent: var(--project-accent);
 }
 
 .sl-badge {
@@ -109,7 +109,7 @@ nav ul li details summary {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(to right, var(--project-gradient));
+  background: var(--project-gradient);
   border-radius: 0.5rem 0.5rem 0 0;
   z-index: 1;
 }
