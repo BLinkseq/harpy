@@ -1,10 +1,8 @@
 @import "starlight-ui-tweaks/styles";
 
 :root {
-  --gradient-start: #88a6c1ff;
-  --gradient-end: #b8e2c4ff;
   --sl-toc-width: 16rem;
-  --sl-color-text-accent: #88a6c1ff;
+  --sl-color-text-accent: rgb(62, 119, 224);
 }
 
 @media (min-width: 72rem) {
@@ -27,7 +25,7 @@
 */
 
 .sidebar-pane a[aria-current="page"] {
-    background: linear-gradient(40deg, var(--gradient-start), var(--gradient-end));
+    background: linear-gradient(40deg, var(--project-gradient));
     color: #fff;
 }
 
@@ -105,7 +103,7 @@ nav ul li details summary {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  background: linear-gradient(to right, var(--project-gradient));
   border-radius: 0.5rem 0.5rem 0 0;
   z-index: 1;
 }
