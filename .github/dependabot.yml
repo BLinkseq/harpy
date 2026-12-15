@@ -15,3 +15,15 @@ updates:
           - '*'
     cooldown:
       default-days: 7
+  - package-ecosystem: "npm"
+    directory: "/docs"
+    schedule:
+      interval: monthly
+    allow:
+      - dependency-name: "astro"
+      - dependency-name: "@astrojs/starlight"
+    groups:
+      astro-docs:
+        patterns:
+          - "astro"
+          - "@astrojs/starlight"
