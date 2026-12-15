@@ -99,20 +99,20 @@ import FontAccessibilityToggle from "./FontAccessibilityToggle.astro";
             clip-path: inset(-100vh 0 -100vh 0);
         }
 
-        :global(.main-pane) {
-            min-width: 0;
-        }
-
         :global(html[data-right-toc-hidden] .right-sidebar-container) {
             width: 0;
             visibility: hidden;
             pointer-events: none;
         }
 
+        :global(html[data-has-toc] .main-pane) {
+            min-width: 0;
+            --sl-content-margin-inline: 0 auto;
+        }
+
         :global(html[data-right-toc-hidden] .main-pane) {
             width: 100%;
             --sl-content-width: 100%;
-            --sl-content-margin-inline: 0;
         }
     }
 
@@ -120,6 +120,10 @@ import FontAccessibilityToggle from "./FontAccessibilityToggle.astro";
         :global(.right-sidebar-container),
         :global(.main-pane) {
             transition: width 240ms ease-in-out;
+        }
+
+        :global(html[data-has-toc] .main-pane .content-panel > .sl-container) {
+            transition: max-width 240ms ease-in-out;
         }
 
         :global(html[data-right-toc-hidden] .right-sidebar-container) {
