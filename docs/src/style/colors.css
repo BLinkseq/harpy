@@ -2,3 +2,51 @@
     --project-gradient: linear-gradient(to right, #88a6c1ff, #b8e2c4ff);
     --project-accent: rgb(62, 119, 224)
 }
+
+/* Dark theme. Border colors are shared by both themes. */
+:root {
+    --sl-badge-default-bg: #273449;
+    --sl-badge-default-border: #7b8eaa;
+    --sl-badge-default-text: #e4edf8;
+
+    --sl-badge-note-bg: #123c43;
+    --sl-badge-note-border: #438e99;
+    --sl-badge-note-text: #d0f6fa;
+
+    --sl-badge-tip-bg: #3d294b;
+    --sl-badge-tip-border: #a176b4;
+    --sl-badge-tip-text: #f3e1fa;
+
+    --sl-badge-success-bg: #203c30;
+    --sl-badge-success-border: #629779;
+    --sl-badge-success-text: #dcf5e4;
+
+    --sl-badge-caution-bg: #473519;
+    --sl-badge-caution-border: #ad8542;
+    --sl-badge-caution-text: #ffedc9;
+
+    --sl-badge-danger-bg: #492934;
+    --sl-badge-danger-border: #b37086;
+    --sl-badge-danger-text: #ffdfe9;
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+    --sl-badge-default-bg: #e9eef6;
+    --sl-badge-default-text: #26344c;
+
+    --sl-badge-note-bg: #ddf3f5;
+    --sl-badge-note-text: #154751;
+
+    --sl-badge-tip-bg: #f1e6f6;
+    --sl-badge-tip-text: #532f61;
+
+    --sl-badge-success-bg: #e1f2e7;
+    --sl-badge-success-text: #254d37;
+
+    --sl-badge-caution-bg: #f9efd9;
+    --sl-badge-caution-text: #604416;
+
+    --sl-badge-danger-bg: #f8e5eb;
+    --sl-badge-danger-text: #702c43;
+}

@@ -5,6 +5,12 @@
   --sl-color-text-accent: rgb(62, 119, 224);
 }
 
+.sl-badge {
+  border: 0;
+  font-family: var(--sl-font, system-ui, sans-serif);
+  padding-inline: 0.5rem;
+}
+
 @media (min-width: 72rem) {
   :root {
     --sl-content-width: calc(100vw - 2 * var(--sl-sidebar-width) - 6rem);
