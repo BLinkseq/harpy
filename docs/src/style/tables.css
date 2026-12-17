@@ -1,0 +1,27 @@
+.sl-markdown-content table {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.625rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--sl-font, system-ui, sans-serif);
+    display: table;
+    inline-size: 100%;
+}
+
+.sl-markdown-content table :is(th, td) {
+    padding: 0.625rem 0.875rem;
+    border: 0;
+    border-block-end: 1px solid
+        color-mix(in srgb, var(--sl-color-gray-5) 30%, transparent);
+    vertical-align: top;
+}
+
+.sl-markdown-content table thead th {
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    font-weight: 600;
+}
+
+.sl-markdown-content table tbody:last-child > tr:last-child > :is(th, td) {
+    border-block-end: 0;
+}
