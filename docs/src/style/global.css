@@ -1,8 +1,9 @@
 @import "starlight-ui-tweaks/styles";
 
-:root {
-  --sl-toc-width: 16rem;
-  --sl-color-text-accent: var(--project-accent);
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-width: calc(100vw - 2 * var(--sl-sidebar-width) - 6rem);
+  }
 }
 
 .sl-badge {
@@ -11,28 +12,18 @@
   padding-inline: 0.5rem;
 }
 
-@media (min-width: 72rem) {
-  :root {
-    --sl-content-width: calc(100vw - 2 * var(--sl-sidebar-width) - 6rem);
-  }
-}
-
 .card {
   border: none;
-  border-radius: 1.25rem; /* rounder corners, tune to taste */
-  box-shadow: 0 1px 6px rgb(0 0 0 / 0.2); /* light drop shadow */
+  border-radius: 1.25rem;
+  /* rounder corners, tune to taste */
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.2);
+  /* light drop shadow */
 }
 
-/* Round the outer corners of code blocks, including anything attached below them 
-.sl-markdown-content .expressive-code {
-  border-radius: 0.5rem;
-  overflow: hidden;
-}
-*/
 
 .sidebar-pane a[aria-current="page"] {
-    background: linear-gradient(40deg, var(--project-gradient));
-    color: #fff;
+  background: var(--project-gradient);
+  color: #fff;
 }
 
 /* Force Starlight sidebar groups to behave like standard uncollapsible divs */
@@ -62,10 +53,16 @@ nav ul li details summary {
 }
 
 /* TOC sidebar width */
+:root {
+  --sl-toc-width: 16rem;
+  --sl-color-text-accent: var(--project-accent);
+}
+
 :root[data-theme='dark'] .card {
   border: none;
   box-shadow: 0 1px 8px rgb(0 0 0 / 0.4);
 }
+
 :root[data-theme='dark'] .starlight-aside {
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
 }
@@ -98,6 +95,7 @@ nav ul li details summary {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   z-index: 10;
 }
+
 :root[data-theme='dark'] .right-sidebar {
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
 }
