@@ -14,7 +14,8 @@ import Accordion from '@/components/Accordion.astro';
   - **forward**: <Badge variant="success" text="_F"/> <Badge variant="success" text=".F"/> <Badge variant="success" text=".1"/> <Badge variant="success" text="_1"/> <Badge variant="success" text="_R1_001"/> <Badge variant="success" text=".R1_001"/> <Badge variant="success" text="_R1"/> <Badge variant="success" text=".R1"/> 
   - **reverse**: <Badge variant="success" text="_R"/> <Badge variant="success" text=".R"/> <Badge variant="success" text=".2"/> <Badge variant="success" text="_2"/> <Badge variant="success" text="_R2_001"/> <Badge variant="success" text=".R2_001"/> <Badge variant="success" text="_R2"/> <Badge variant="success" text=".R2"/> 
   - **fastq extension**: <Badge variant="success" text=".fq"/> <Badge variant="success" text=".fastq"/> <Badge text="case insensitive"/>
-  - supported technologies: haplotagging, BLink-seq, TELL-seq, stLFR, anything in [standard format](https://blinkseq.github.io/lastq/)
+  - supported technologies: haplotagging, BLink-seq, TELL-seq, stLFR
+    - or anything in [standard format](https://blinkseq.github.io/lastq/) and sorted by barcode
 </Accordion>
 <Accordion title="Linked-reads improve mapping in repetitive regions">
 
@@ -95,7 +96,7 @@ to be converted into standard format and sorted by barcode so that the data work
 <Tabs>
 <TabItem label="workflow">
 ```mermaid
-graph LR
+graph TB
     P([sort and standardize]):::clean --> B
     A([index genome]):::clean --> B([align to genome]):::clean
     B-->C([sort alignments]):::clean

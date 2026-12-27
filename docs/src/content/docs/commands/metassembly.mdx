@@ -55,7 +55,7 @@ depending on whether `--ignore-bx` was used. After the initial spades-based asse
 [athena](https://github.com/abishara/athena_meta) assembles the contigs into larger scaffolds.
 
 ```mermaid
-graph LR
+graph TB
     subgraph Inputs
         F1([fastq forward]):::clean
         F2([fastq reverse]):::clean
@@ -70,7 +70,7 @@ graph LR
         B([athena]):::clean
     end
     Inputs ---> sort([sort by barcode]):::clean
-    sort--->init--->B
+    sort--->init--->athena
     style Inputs fill:#f0f0f0,stroke:#e8e8e8,stroke-width:2px,rx:10px,ry:10px
     style init fill:#f0f0f0,stroke:#e8e8e8,stroke-width:2px,rx:10px,ry:10px
     style athena fill:#f0f0f0,stroke:#e8e8e8,stroke-width:2px,rx:10px,ry:10px

@@ -113,7 +113,7 @@ to call structural variants (indels, inversions, etc.) exclusively, meaning it d
 in the alignments, then it calls variants using Leviathan.
 
 ```mermaid
-graph LR
+graph TB
     subgraph id1 [Population calling]
         bams2[BAM alignments]:::clean --> popsplit([merge by population]):::clean
     end

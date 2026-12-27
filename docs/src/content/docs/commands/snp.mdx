@@ -146,7 +146,7 @@ or [Freebayes](https://github.com/freebayes/freebayes) are used to call variants
 variant callers to call SNPs and small indels. 
 
 ```mermaid
-graph LR
+graph TB
     subgraph Inputs
         aln[BAM alignments]:::clean---gen[genome]:::clean
     end
@@ -161,7 +161,6 @@ graph LR
     C-->D([index BCFs]):::clean
     D-->E([combine BCFs]):::clean
     z --> D
-    C-->E
     E-->F([realign indels]):::clean
     style Inputs fill:#f0f0f0,stroke:#e8e8e8,stroke-width:2px,rx:10px,ry:10px
     style mpileup fill:#b0c1b3,stroke:#9eada1,stroke-width:2px,rx:10px,ry:10px

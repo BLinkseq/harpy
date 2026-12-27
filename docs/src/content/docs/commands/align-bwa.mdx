@@ -6,12 +6,6 @@ sidebar:
 import { Aside, Badge, Card, FileTree, Tabs, TabItem } from '@astrojs/starlight/components';
 import Accordion from '@/components/Accordion.astro';
 
-<Aside>
-The commands for using **minibwa**, **strobealign**, and **minimap2**
-are identical and consolidated here. See [Choosing an aligner](../../resources/guides/choosing-an-aligner)
-for guidance on how to pick which to use.
-</Aside>
-
 <Accordion title="📝 You will need">
 - at least 4 cores/threads available
 - a genome assembly in FASTA format: <Badge variant="success" text=".fasta"/> <Badge variant="success" text=".fa"/> <Badge variant="success" text=".fasta.gz"/> <Badge variant="success" text=".fa.gz"/> <Badge text="case insensitive"/>
@@ -21,6 +15,12 @@ for guidance on how to pick which to use.
     - **reverse**: <Badge variant="success" text="_R"/> <Badge variant="success" text=".R"/> <Badge variant="success" text=".2"/> <Badge variant="success" text="_2"/> <Badge variant="success" text="_R2_001"/> <Badge variant="success" text=".R2_001"/> <Badge variant="success" text="_R2"/> <Badge variant="success" text=".R2"/> 
     - **fastq extension**: <Badge variant="success" text=".fq"/> <Badge variant="success" text=".fastq"/> <Badge text="case insensitive"/>
 </Accordion>
+
+<Aside>
+The commands for using **minibwa**, **strobealign**, and **minimap2**
+are identical and consolidated here. See [Choosing an aligner](../../resources/guides/choosing-an-aligner)
+for guidance on how to pick which to use.
+</Aside>
 
 Once sequences have been trimmed and passed through other QC filters, they will need to
 be aligned to a reference genome. The `align` command expects filtered reads as input,
@@ -102,7 +102,7 @@ Regardless of which aligner you choose, the workflows are mostly identical:
 <Tabs>
 <TabItem label="workflow">
 ```mermaid
-graph LR
+graph TB
     A([index genome]):::clean --> B([align to genome]):::clean
     B-->C([sort alignments]):::clean
     C-->markdp

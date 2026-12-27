@@ -22,17 +22,17 @@ system to install it.
   
   If using mamba, replace `conda` with `mamba` in the instructions below. 
 
-  ```bash annotations="side"
+  ```bash annotations="side" placeholder="ENV_NAME"
   # [!callout /env_name/] replace `env_name` with whatever makes sense for you
-  conda create -n env_name -c bioconda -c conda-forge harpy #[!annotate] create a new environment and install
-  conda install -n env_name -c conda-forge bioconda::harpy #[!annotate] install into existing environment
-  conda update -c conda-forge bioconda::harpy #[!annotate] update existing harpy installation
+  conda create -n ENV_NAME -c bioconda -c conda-forge harpy #[!annotate] create a new environment and install
+  conda install -n ENV_NAME -c conda-forge bioconda::harpy #[!annotate] install into existing environment
+  conda update -n ENV_NAME -c conda-forge bioconda::harpy #[!annotate] update existing harpy installation
   ```
 
   ### Usage with conda
   Activate the conda environment that Harpy was installed into and 
-  ```bash annotations="side"
-  conda activate env_name # [!annotate] Activate the environment harpy is installed into
+  ```bash annotations="side" placeholder="ENV_NAME"
+  conda activate ENV_NAME # [!annotate] Activate the environment harpy is installed into
   harpy # [!annotate] call `harpy` or `harpy --help` to get started
   ```
 
@@ -47,8 +47,8 @@ Pixi is like conda and pulls from the same channels (it's pretty good, you shoul
 
 **Considerations**: Like conda, but more features and faster. Slight learning curve.
 
-```bash annotations="side"
-pixi init -c conda-forge -c bioconda projectname && cd projectname # [!annotate] Create pixi project and environment. Replace `projectname` with whatever makes sense for you
+```bash annotations="side" placeholder="PROJECT_NAME"
+pixi init -c conda-forge -c bioconda PROJECT_NAME && cd PROJECT_NAME # [!annotate] Create pixi project and environment
 pixi add harpy # [!annotate] add harpy to the environment specification
 ```
 

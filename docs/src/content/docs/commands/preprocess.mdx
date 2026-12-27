@@ -109,7 +109,7 @@ value.
 <TabItem label="details">
 
 ```mermaid
-graph LR
+graph TB
     A[multiplexed FASTQ]:::clean-->B([pad the stagger]):::clean
     B-->C([pheniqs demultiplex]):::clean
     C-->D([convert to standard]):::clean
@@ -247,7 +247,7 @@ Sample03    C03
 <TabItem label="details">
 
 ```mermaid
-graph LR
+graph TB
     subgraph Inputs
         direction TB
         A[multiplexed FASTQ]:::clean---BX
